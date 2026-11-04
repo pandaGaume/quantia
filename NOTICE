@@ -1,0 +1,10 @@
+Quantia derives from the mathematical unit and projection modules of spikypanda.
+Original author and licensor: Guillaume Pelletier.
+Source repository: https://github.com/GuillaumePelletier/spikypanda
+Reference commit: 629af3f364683089aaf9aa27eb6854f10ec85709
+Copied paths: packages/dev/core/src/math and packages/tests/math/{math.units,unit-projection}.test.ts
+The original BUSINESS SOURCE LICENSE 1.1 is retained in LICENSE.
+Quantia is a separate derivative with no compatibility promise or runtime dependency on spikypanda.
+Original comments and numerical data are retained; conversion validation, type safety,
+temperature differences, zero handling, parsing, ranges and projection initialization are modified.
+

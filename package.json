@@ -1,0 +1,65 @@
+{
+    "name": "quantia",
+    "version": "0.1.0",
+    "private": true,
+    "type": "module",
+    "description": "Independent physical quantities and unit conversions, extracted from spikypanda.",
+    "license": "BUSL-1.1",
+    "author": "Guillaume Pelletier",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/pandaGaume/quantia.git"
+    },
+    "engines": {
+        "node": ">=20.11.0"
+    },
+    "sideEffects": false,
+    "files": [
+        "dist",
+        "README.md",
+        "CHANGELOG.md",
+        "LICENSE",
+        "NOTICE"
+    ],
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js"
+        },
+        "./quantities": {
+            "types": "./dist/quantities.d.ts",
+            "import": "./dist/quantities.js"
+        },
+        "./projections": {
+            "types": "./dist/projections.d.ts",
+            "import": "./dist/projections.js"
+        }
+    },
+    "scripts": {
+        "build": "tsup",
+        "typecheck": "tsc --noEmit",
+        "test": "vitest run",
+        "lint": "eslint \"src/**/*.ts\" \"tests/**/*.ts\"",
+        "format": "prettier --check \"src/**/*.ts\" \"tests/**/*.ts\" \"*.{json,md,ts}\"",
+        "format:fix": "prettier --write \"src/**/*.ts\" \"tests/**/*.ts\" \"*.{json,md,ts}\"",
+        "check": "npm run format && npm run lint && npm run typecheck && npm test && npm run build",
+        "pack:check": "npm pack --dry-run",
+        "prepublishOnly": "npm run check"
+    },
+    "devDependencies": {
+        "@types/node": "^22.0.0",
+        "@typescript-eslint/eslint-plugin": "^7.0.0",
+        "@typescript-eslint/parser": "^7.0.0",
+        "eslint": "^8.57.0",
+        "eslint-config-prettier": "^9.1.0",
+        "prettier": "^3.2.0",
+        "tsup": "^8.5.1",
+        "typescript": "^5.4.0",
+        "vitest": "4.1.11"
+    },
+    "overrides": {
+        "vite": "8.3.1"
+    }
+}
