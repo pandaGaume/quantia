@@ -139,9 +139,35 @@ const KINDS: { readonly [kind: string]: string } = {
     ApparentPower: "ApparentPower",
 };
 
+/**
+ * Built-in QUDT metadata projection, with explicit registration.
+ *
+ * @remarks
+ * The inherited table is intentionally partial. A result can contain a unit without a quantityKind when only the unit
+ * mapping is available. Register this value before calling projectUnit; importing it has no side effect.
+ *
+ * @example
+ * ```ts
+ * registerUnitProjection(qudtProjection);
+ * const metadata = projectUnit<IQudtProjection>({ quantity: "Angle", unit: "d" }, "qudt");
+ * ```
+ */
 export const qudtProjection: IUnitProjection<IQudtProjection> = {
+    /**
+     * Registry identifier for this QUDT projection.
+     */
     id: "qudt",
+    /**
+     * Reference vocabulary documentation for the output identifiers.
+     */
     spec: "https://www.qudt.org/doc/DOC_VOCAB-UNITS.html",
+    /**
+     * Map a supported UCUM code and semantic kind to QUDT identifiers.
+     *
+     * @param unit - Unit carrying the inherited UCUM code.
+     * @param quantityKind - Semantic kind used to disambiguate matching codes.
+     * @returns QUDT metadata, or undefined when the unit mapping is missing.
+     */
     project(unit: Unit, quantityKind: string): IQudtProjection | undefined {
         const ucum = unit.ucum;
         if (!ucum) return undefined;

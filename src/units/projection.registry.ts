@@ -12,35 +12,57 @@ import type { IUnitProjection } from "./projection.interfaces";
 const REGISTRY = new Map<string, IUnitProjection<unknown>>();
 
 /**
- * Register a projection under its own id.
+ * Register an external projection in this module-instance registry.
  *
- * Re-registering the same id replaces the previous entry, so an application
- * can substitute a house variant of a built-in without forking it.
+ * @typeParam T - Output record produced by the projection.
+ * @param projection - Projection whose id selects the registry slot.
+ * @remarks
+ * Registration is explicit. Registering the same id replaces the previous entry. All consumers of the same module
+ * instance share this map; it is not a per-request registry. Importing Quantia registers nothing.
+ * @example
+ * ```ts
+ * registerUnitProjection(qudtProjection);
+ * ```
  */
 export function registerUnitProjection<T>(projection: IUnitProjection<T>): void {
     REGISTRY.set(projection.id, projection as IUnitProjection<unknown>);
 }
 
-/** The projection registered under `id`, or undefined. */
+/**
+ * Look up a registered projection by identifier.
+ *
+ * @typeParam T - Expected output shape, selected by the caller and not validated at runtime.
+ * @param id - Identifier supplied when the projection was registered.
+ * @returns Projection, or undefined when unregistered.
+ */
 export function getUnitProjection<T>(id: string): IUnitProjection<T> | undefined {
     return REGISTRY.get(id) as IUnitProjection<T> | undefined;
 }
 
-/** Every registered id, for tooling that enumerates the available targets. */
+/**
+ * List the explicitly registered projection identifiers.
+ *
+ * @returns A fresh array. An empty array is normal before registration.
+ */
 export function unitProjectionIds(): ReadonlyArray<string> {
     return [...REGISTRY.keys()];
 }
 
 /**
- * Project a serializable unit tag onto one target, in one call.
+ * Project a serializable unit tag into an external metadata format.
  *
- * The convenience most callers want: they hold an `IUnitTag` from a
- * declaration, not a resolved `Unit` and a quantity kind. Returns undefined
- * when the tag does not resolve, when no projection is registered under that
- * id, or when the target has no equivalent, and the three cases are
- * deliberately not distinguished: in all of them there is nothing correct to
- * emit, and a caller that needs to know why has `resolveUnit` and
- * `getUnitProjection` to ask with.
+ * @typeParam T - Expected output shape, selected by the caller.
+ * @param tag - Registered quantity name and unit-table key.
+ * @param projectionId - Identifier of an explicitly registered projection.
+ * @returns Projected metadata, or undefined if the tag, projection, quantity kind or target mapping is unavailable.
+ * @remarks
+ * Undefined means that no supported mapping was found. No approximate identifier is invented. The generic parameter is
+ * a compile-time assertion by the caller, not runtime schema validation.
+ * @example
+ * ```ts
+ * registerUnitProjection(qudtProjection);
+ * const result = projectUnit<IQudtProjection>({ quantity: "Length", unit: "m" }, "qudt");
+ * ```
  */
 export function projectUnit<T>(tag: IUnitTag, projectionId: string): T | undefined {
     const projection = getUnitProjection<T>(projectionId);

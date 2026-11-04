@@ -67,11 +67,12 @@
 import type { Unit } from "../math.units";
 
 /**
- * One target standard's view of a unit.
+ * Contract for translating unit metadata into one external vocabulary.
  *
- * `T` is that standard's own record shape. There is no common denominator
- * between an `EUInformation` and a QUDT IRI pair worth inventing, so the
- * interface is generic and each projection publishes its own type.
+ * @typeParam T - Output record required by that vocabulary.
+ * @remarks
+ * A projection translates identifiers, not physical scalar values. Unsupported units must return undefined instead of a
+ * guessed or approximate mapping. Register implementations explicitly with registerUnitProjection.
  */
 export interface IUnitProjection<T> {
     /** Stable key used to register and look the projection up, e.g. "qudt". */
@@ -79,15 +80,11 @@ export interface IUnitProjection<T> {
     /** URL of the specification that decides what is correct here. */
     readonly spec: string;
     /**
-     * Project one unit onto the target.
+     * Project a supported unit and semantic kind to target metadata.
      *
-     * @param unit         The canonical unit. Read `unit.ucum`; the display
-     *                     symbol is for humans and is not an identifier.
-     * @param quantityKind What the value measures, from
-     *                     `resolveQuantityKind`. Needed wherever the UCUM
-     *                     code is ambiguous on its own.
-     * @returns The target's record, or undefined when the target has no
-     *          equivalent. Never an approximation.
+     * @param unit - Registered unit with optional UCUM metadata.
+     * @param quantityKind - Semantic kind supplied by resolveQuantityKind; needed where a unit code alone is ambiguous.
+     * @returns Target record, or undefined if no verified mapping is provided.
      */
     project(unit: Unit, quantityKind: string): T | undefined;
 }

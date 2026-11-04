@@ -1,0 +1,30 @@
+{
+    "$schema": "https://typedoc.org/schema.json",
+    "name": "Quantia API",
+    "entryPoints": ["src/index.ts", "src/quantities.ts", "src/projections.ts"],
+    "out": "docs/api",
+    "readme": "README.md",
+    "includeVersion": true,
+    "excludePrivate": true,
+    "excludeProtected": false,
+    "excludeInternal": true,
+    "projectDocuments": ["docs/GUIDE.md", "docs/CATALOGUE.md", "docs/DOCUMENTATION.md"],
+    "validation": {
+        "invalidLink": true,
+        "notExported": true,
+        "notDocumented": true
+    },
+    "treatWarningsAsErrors": true,
+    "requiredToBeDocumented": [
+        "Class",
+        "Interface",
+        "Property",
+        "Method",
+        "Accessor",
+        "Function",
+        "TypeAlias",
+        "Variable"
+    ],
+    "sort": ["source-order"],
+    "disableSources": true
+}

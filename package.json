@@ -19,7 +19,11 @@
         "README.md",
         "CHANGELOG.md",
         "LICENSE",
-        "NOTICE"
+        "NOTICE",
+        "docs/GUIDE.md",
+        "docs/CATALOGUE.md",
+        "docs/DOCUMENTATION.md",
+        "examples"
     ],
     "main": "./dist/index.js",
     "types": "./dist/index.d.ts",
@@ -41,12 +45,15 @@
         "build": "tsup",
         "typecheck": "tsc --noEmit",
         "test": "vitest run",
-        "lint": "eslint \"src/**/*.ts\" \"tests/**/*.ts\"",
-        "format": "prettier --check \"src/**/*.ts\" \"tests/**/*.ts\" \"*.{json,md,ts}\"",
-        "format:fix": "prettier --write \"src/**/*.ts\" \"tests/**/*.ts\" \"*.{json,md,ts}\"",
-        "check": "npm run format && npm run lint && npm run typecheck && npm test && npm run build",
+        "lint": "eslint \"src/**/*.ts\" \"tests/**/*.ts\" \"examples/**/*.ts\"",
+        "format": "prettier --check \"src/**/*.ts\" \"tests/**/*.ts\" \"*.{json,md,ts}\" \"docs/*.md\" \"examples/*.ts\"",
+        "format:fix": "prettier --write \"src/**/*.ts\" \"tests/**/*.ts\" \"*.{json,md,ts}\" \"docs/*.md\" \"examples/*.ts\"",
+        "check": "npm run format && npm run lint && npm run typecheck && npm test && npm run build && npm run docs:examples && npm run docs",
         "pack:check": "npm pack --dry-run",
-        "prepublishOnly": "npm run check"
+        "prepublishOnly": "npm run check",
+        "docs": "typedoc --options typedoc.json",
+        "docs:json": "typedoc --options typedoc.json --json docs/api.json",
+        "docs:examples": "node scripts/verify-examples.mjs"
     },
     "devDependencies": {
         "@types/node": "^22.0.0",
@@ -57,7 +64,8 @@
         "prettier": "^3.2.0",
         "tsup": "^8.5.1",
         "typescript": "^5.4.0",
-        "vitest": "4.1.11"
+        "vitest": "4.1.11",
+        "typedoc": "^0.28.0"
     },
     "overrides": {
         "vite": "8.3.1"

@@ -4,3 +4,7 @@ coverage/
 .cache/
 *.tgz
 *.tsbuildinfo
+
+# Generated API website and interchange model
+docs/api/
+docs/api.json

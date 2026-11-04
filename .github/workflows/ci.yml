@@ -16,3 +16,7 @@ jobs:
    - run: npm run check
    - run: npm run pack:check
 
+   - uses: actions/upload-artifact@v4
+     with:
+      name: quantia-api-node-${{ matrix.node }}
+      path: docs/api

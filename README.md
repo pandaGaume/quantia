@@ -6,6 +6,10 @@ Independent TypeScript physical quantities and units, initially copied from spik
 
 Local foundation, not an npm release. The package is private until its npm name or scope is confirmed. No runtime dependencies. ESM and TypeScript declarations. The source license and attribution are preserved in LICENSE and NOTICE; no new license has been assigned.
 
+## Documentation
+
+Start with the [usage guide](docs/GUIDE.md), consult the [complete unit catalogue](docs/CATALOGUE.md), and see [documentation conventions](docs/DOCUMENTATION.md) when extending the API. Run `npm run docs` to generate the HTML reference at `docs/api/index.html`, or `npm run docs:json` for a TypeDoc JSON model. Public source comments use TSDoc-compatible JSDoc blocks.
+
 ## Usage
 
     import { Length, Temperature, TemperatureDelta, Quantity } from "quantia";
