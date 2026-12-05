@@ -1,3 +1,7 @@
+[![npm](https://img.shields.io/npm/v/@spacexr/quantia)](https://www.npmjs.com/package/@spacexr/quantia)
+[![CI](https://github.com/pandaGaume/quantia/actions/workflows/ci.yml/badge.svg)](https://github.com/pandaGaume/quantia/actions/workflows/ci.yml)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
+
 # Quantia
 
 Independent TypeScript physical quantities and units, initially copied from spikypanda. This repository now evolves independently, without a backward-compatibility promise. Spikypanda and all existing consumers remain unchanged.
