@@ -5,7 +5,7 @@ Quantia associates a scalar with a concrete physical quantity and an explicit un
 ## Choose a quantity and a unit
 
 ```ts
-import { Length, Timespan } from "quantia";
+import { Length, Timespan } from "@spacexr/quantia";
 
 const orbitRadius = new Length(1, Length.Units.Au);
 const metres = orbitRadius.getValue(Length.Units.m); // 149597870700
@@ -47,7 +47,7 @@ QuantityKind provides semantic metadata for projections. For example, Current ha
 ## Absolute temperature and temperature intervals
 
 ```ts
-import { Temperature, TemperatureDelta } from "quantia";
+import { Temperature, TemperatureDelta } from "@spacexr/quantia";
 
 const room = new Temperature(20, Temperature.Units.c);
 const cooler = new Temperature(10, Temperature.Units.c);

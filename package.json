@@ -1,10 +1,9 @@
 {
-    "name": "quantia",
+    "name": "@spacexr/quantia",
     "version": "0.1.0",
-    "private": true,
     "type": "module",
     "description": "Independent physical quantities and unit conversions, extracted from spikypanda.",
-    "license": "BUSL-1.1",
+    "license": "Apache-2.0",
     "author": "Guillaume Pelletier",
     "repository": {
         "type": "git",
@@ -69,5 +68,8 @@
     },
     "overrides": {
         "vite": "8.3.1"
+    },
+    "publishConfig": {
+        "access": "public"
     }
 }

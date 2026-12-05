@@ -4,7 +4,9 @@ Independent TypeScript physical quantities and units, initially copied from spik
 
 ## Status
 
-Local foundation, not an npm release. The package is private until its npm name or scope is confirmed. No runtime dependencies. ESM and TypeScript declarations. The source license and attribution are preserved in LICENSE and NOTICE; no new license has been assigned.
+Published on npm as `@spacexr/quantia`. No runtime dependencies. ESM and TypeScript declarations. Licensed under Apache-2.0; NOTICE keeps the attribution to spikypanda.
+
+    npm install @spacexr/quantia
 
 ## Documentation
 
@@ -12,7 +14,7 @@ Start with the [usage guide](docs/GUIDE.md), consult the [complete unit catalogu
 
 ## Usage
 
-    import { Length, Temperature, TemperatureDelta, Quantity } from "quantia";
+    import { Length, Temperature, TemperatureDelta, Quantity } from "@spacexr/quantia";
     const distance = new Length(1, Length.Units.Au);
     const metres = distance.getValue(Length.Units.m);
     const warm = new Temperature(20, Temperature.Units.c);
@@ -34,12 +36,14 @@ The catalog covers geometry, astronomy, time, thermal and material properties, m
 
 ## Projections
 
-Import projections from quantia/projections. Register qudtProjection explicitly with registerUnitProjection(qudtProjection). No import silently registers it. QUDT retains the source correspondence table; OPC UA, Sparkplug and OM files are preserved design drafts, not advertised implementations. The registry is module-local and shared within that imported module instance.
+Import projections from @spacexr/quantia/projections. Register qudtProjection explicitly with registerUnitProjection(qudtProjection). No import silently registers it. QUDT retains the source correspondence table; OPC UA, Sparkplug and OM files are preserved design drafts, not advertised implementations. The registry is module-local and shared within that imported module instance.
 
 ## Numerical kernels
 
 Normalize once at the boundary, then use numbers or typed arrays with a documented unit and reference frame per buffer. Avoid creating quantity objects in per-pixel or per-sample GPU preparation loops. Performance claims require benchmarks in the consuming project.
 
-## Development and future adoption
+## Development and release
 
-Run npm ci, npm run check and npm run pack:check. Install a packed archive into a separate project to check integration before publication. Npm publication and consumer migrations are separate operations. No existing import is replaced automatically.
+Run npm ci, npm run check and npm run pack:check. Install a packed archive into a separate project to check integration before publication. Consumer migrations are separate operations; no existing import is replaced automatically.
+
+A tag `vX.Y.Z` that matches the version of package.json runs the release workflow: it runs the checks, publishes the version on npm with provenance when it is not published yet, and creates the GitHub release. Npm trusted publishing must be configured for the package and this workflow.

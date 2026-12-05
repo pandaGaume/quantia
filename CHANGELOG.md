@@ -1,11 +1,12 @@
 # Changelog
 
-## 0.1.0, unreleased
+## 0.1.0
 
-- Independent copy of the spikypanda quantity, unit, range and projection modules, with attribution and source license.
+- First npm publication, as `@spacexr/quantia`, under the Apache License 2.0. NOTICE keeps the attribution to spikypanda.
+- Independent copy of the spikypanda quantity, unit, range and projection modules, with attribution.
 - Checked conversions, nominal quantity types, strict parsing and zero handling.
 - Separate temperature differences and explicit projection registration.
-- Original regression tests plus new boundary and type tests. No consumer changes or npm publication.
+- Original regression tests plus new boundary and type tests. No consumer changes.
 
 ### API documentation
 
