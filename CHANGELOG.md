@@ -2,8 +2,11 @@
 
 ## 0.1.1
 
+- Same code as 0.1.0, published again by mistake. Its changelog says that 0.1.0 had been withdrawn: that is wrong, 0.1.0 is on npm and is the first version.
+
+## 0.1.0
+
 - First npm publication, as `@spacexr/quantia`, under the Apache License 2.0. NOTICE keeps the attribution to spikypanda.
-- The number 0.1.0 was published once and withdrawn; npm does not allow it again, so the first version is 0.1.1.
 - Independent copy of the spikypanda quantity, unit, range and projection modules, with attribution.
 - Checked conversions, nominal quantity types, strict parsing and zero handling.
 - Separate temperature differences and explicit projection registration.
