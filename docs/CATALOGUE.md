@@ -172,6 +172,7 @@ Each scalar constructor requires an explicit unit for conversion and arithmetic.
 | GHz     | GHz            | 1e9    | GHz           |
 | rps     | rps            | 1      | {rev}/s       |
 | rpm     | rpm            | 1 / 60 | {rev}/min     |
+| permin  | 1/min          | 1 / 60 | /min          |
 | unitsps | units/s        | 1      | {units}/s     |
 
 ## Acceleration
@@ -376,6 +377,52 @@ Each scalar constructor requires an explicit unit for conversion and arithmetic.
 | steps   | steps          | 1      | {steps}       |
 | rows    | rows           | 1      | {rows}        |
 | frames  | frames         | 1      | {frames}      |
+
+## TorqueConstant
+
+| Key   | Display symbol | Factor | UCUM metadata |
+| ----- | -------------- | ------ | ------------- |
+| NmpA  | N·m/A          | 1      | N.m/A         |
+| mNmpA | mN·m/A         | 1e-3   | mN.m/A        |
+
+## BackEmfConstant
+
+| Key     | Display symbol | Factor | UCUM metadata |
+| ------- | -------------- | ------ | ------------- |
+| Vsprad  | V·s/rad        | 1      | V.s/rad       |
+| mVsprad | mV·s/rad       | 1e-3   | mV.s/rad      |
+
+## RotationalViscousFriction
+
+| Key      | Display symbol | Factor | UCUM metadata |
+| -------- | -------------- | ------ | ------------- |
+| Nmsprad  | N·m·s/rad      | 1      | N.m.s/rad     |
+| mNmsprad | mN·m·s/rad     | 1e-3   | mN.m.s/rad    |
+
+## Concentration
+
+| Key      | Display symbol | Factor | UCUM metadata |
+| -------- | -------------- | ------ | ------------- |
+| fraction | mol/mol        | 1      | mol/mol       |
+| percent  | %              | 1e-2   | %             |
+| ppm      | ppm            | 1e-6   | [ppm]         |
+| ppb      | ppb            | 1e-9   | [ppb]         |
+
+## ConcentrationRate
+
+| Key     | Display symbol | Factor      | UCUM metadata |
+| ------- | -------------- | ----------- | ------------- |
+| ppmps   | ppm/s          | 1e-6        | [ppm]/s       |
+| ppmpmin | ppm/min        | 1e-6 / 60   | [ppm]/min     |
+| ppmph   | ppm/h          | 1e-6 / 3600 | [ppm]/h       |
+
+## ReactiveEnergy
+
+| Key   | Display symbol | Factor | UCUM metadata |
+| ----- | -------------- | ------ | ------------- |
+| vars  | var·s          | 1      | V.A.s         |
+| varh  | varh           | 3600   | V.A.h         |
+| kvarh | kvarh          | 3600e3 | kV.A.h        |
 
 ## TemperatureDelta
 

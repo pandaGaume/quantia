@@ -2176,6 +2176,12 @@ export class Frequency extends Quantity {
          * One unit equals 1 / 60 reference units (hertz).
          */
         rpm: new Unit("revolutions per minute", "rpm", 1 / 60, "{rev}/min"),
+        /**
+         * Per minute (display symbol: 1/min).
+         *
+         * One unit equals 1 / 60 reference units (hertz). A rate that counts no revolution, such as a share renewed.
+         */
+        permin: new Unit("per minute", "1/min", 1 / 60, "/min"),
         // A slew rate expressed in whatever engineering unit the signal
         // carries, so only the "per second" is dimensioned. Same annotation
         // pattern as rps: the count is named, not measured.
@@ -4414,6 +4420,507 @@ export class TemperatureDelta extends Quantity {
     }
 }
 
+/**
+ * The torque a motor gives per unit of current.
+ *
+ * @remarks
+ * Reference unit: newton metre per ampere. This is a conversion reference, not a constructor default: pass an explicit unit.
+ * It has the dimension of BackEmfConstant, and equals it in SI for an ideal DC machine,
+ * but the two are separate measurements and do not convert into each other.
+ *
+ * @example
+ * ```ts
+ * const value = new TorqueConstant(1, TorqueConstant.Units.NmpA);
+ * const copy = value.clone();
+ * ```
+ */
+export class TorqueConstant extends Quantity {
+    /** @internal Nominal brand; no runtime storage is emitted. */
+    declare protected readonly _kind: "TorqueConstant";
+    /**
+     * Resolve an optional caller parameter without treating zero as missing.
+     *
+     * @param value - Scalar or same-class quantity. Null or undefined selects the default.
+     * @param defaultValue - Scalar used only when value is absent.
+     * @param defaultUnit - Unit assigned to numeric input and the default scalar. A quantity input is copied with its
+     * existing unit instead.
+     * @returns A new TorqueConstant instance; the input is never mutated.
+     * @throws TypeError for a mismatched quantity or unit.
+     * @throws RangeError for a non-finite or domain-invalid value.
+     */
+    public static ForParameter(
+        value: TorqueConstant | number | undefined | null,
+        defaultValue: number,
+        defaultUnit: Unit,
+    ): TorqueConstant {
+        return value !== undefined && value !== null
+            ? new TorqueConstant(value, defaultUnit)
+            : new TorqueConstant(defaultValue, defaultUnit);
+    }
+
+    /**
+     * Semantic quantity-kind name used for external projection metadata.
+     *
+     * @remarks
+     * The serialized registry name remains TorqueConstant. A matching semantic kind does not by itself make two concrete
+     * classes convertible.
+     */
+    public static QuantityKind = "TorqueConstant";
+
+    /**
+     * Built-in units keyed by stable, case-sensitive identifiers.
+     *
+     * @remarks
+     * The table and Unit instances are frozen at module initialization. Pass these instances directly to constructors
+     * and conversions. Factors refer to newton metre per ampere. See the unit catalogue guide for every key and symbol.
+     */
+    public static Units: { [key: string]: Unit } = {
+        /**
+         * Newton metre per ampere (display symbol: N·m/A).
+         *
+         * One unit equals 1 reference units (newton metre per ampere).
+         */
+        NmpA: new Unit("newton metre per ampere", "N\u00b7m/A", 1, "N.m/A"),
+        /**
+         * Millinewton metre per ampere (display symbol: mN·m/A).
+         *
+         * One unit equals 1e-3 reference units (newton metre per ampere).
+         */
+        mNmpA: new Unit("millinewton metre per ampere", "mN\u00b7m/A", 1e-3, "mN.m/A"),
+    };
+
+    /**
+     * Resolve a key in TorqueConstant.Units.
+     *
+     * @param str - Exact, case-sensitive unit-table key, not a display symbol.
+     * @returns Registered Unit instance, or undefined for an unknown key.
+     */
+    public unitForSymbol(str: string): Unit | undefined {
+        return Object.hasOwn(TorqueConstant.Units, str) ? TorqueConstant.Units[str] : undefined;
+    }
+}
+
+/**
+ * The voltage a motor generates per unit of angular speed.
+ *
+ * @remarks
+ * Reference unit: volt second per radian. This is a conversion reference, not a constructor default: pass an explicit unit.
+ * The class does not say whether the speed is mechanical or electrical, nor whether the
+ * voltage is a peak or an effective value: document it where the value is used.
+ *
+ * @example
+ * ```ts
+ * const value = new BackEmfConstant(1, BackEmfConstant.Units.Vsprad);
+ * const copy = value.clone();
+ * ```
+ */
+export class BackEmfConstant extends Quantity {
+    /** @internal Nominal brand; no runtime storage is emitted. */
+    declare protected readonly _kind: "BackEmfConstant";
+    /**
+     * Resolve an optional caller parameter without treating zero as missing.
+     *
+     * @param value - Scalar or same-class quantity. Null or undefined selects the default.
+     * @param defaultValue - Scalar used only when value is absent.
+     * @param defaultUnit - Unit assigned to numeric input and the default scalar. A quantity input is copied with its
+     * existing unit instead.
+     * @returns A new BackEmfConstant instance; the input is never mutated.
+     * @throws TypeError for a mismatched quantity or unit.
+     * @throws RangeError for a non-finite or domain-invalid value.
+     */
+    public static ForParameter(
+        value: BackEmfConstant | number | undefined | null,
+        defaultValue: number,
+        defaultUnit: Unit,
+    ): BackEmfConstant {
+        return value !== undefined && value !== null
+            ? new BackEmfConstant(value, defaultUnit)
+            : new BackEmfConstant(defaultValue, defaultUnit);
+    }
+
+    /**
+     * Semantic quantity-kind name used for external projection metadata.
+     *
+     * @remarks
+     * The serialized registry name remains BackEmfConstant. A matching semantic kind does not by itself make two concrete
+     * classes convertible.
+     */
+    public static QuantityKind = "BackEmfConstant";
+
+    /**
+     * Built-in units keyed by stable, case-sensitive identifiers.
+     *
+     * @remarks
+     * The table and Unit instances are frozen at module initialization. Pass these instances directly to constructors
+     * and conversions. Factors refer to volt second per radian. See the unit catalogue guide for every key and symbol.
+     */
+    public static Units: { [key: string]: Unit } = {
+        /**
+         * Volt second per radian (display symbol: V·s/rad).
+         *
+         * One unit equals 1 reference units (volt second per radian).
+         */
+        Vsprad: new Unit("volt second per radian", "V\u00b7s/rad", 1, "V.s/rad"),
+        /**
+         * Millivolt second per radian (display symbol: mV·s/rad).
+         *
+         * One unit equals 1e-3 reference units (volt second per radian).
+         */
+        mVsprad: new Unit("millivolt second per radian", "mV\u00b7s/rad", 1e-3, "mV.s/rad"),
+    };
+
+    /**
+     * Resolve a key in BackEmfConstant.Units.
+     *
+     * @param str - Exact, case-sensitive unit-table key, not a display symbol.
+     * @returns Registered Unit instance, or undefined for an unknown key.
+     */
+    public unitForSymbol(str: string): Unit | undefined {
+        return Object.hasOwn(BackEmfConstant.Units, str) ? BackEmfConstant.Units[str] : undefined;
+    }
+}
+
+/**
+ * A torque opposed to rotation, per unit of angular speed.
+ *
+ * @remarks
+ * Reference unit: newton metre second per radian. This is a conversion reference, not a constructor default: pass an explicit unit.
+ * Not a fluid viscosity: see DynamicViscosity.
+ *
+ * @example
+ * ```ts
+ * const value = new RotationalViscousFriction(1, RotationalViscousFriction.Units.Nmsprad);
+ * const copy = value.clone();
+ * ```
+ */
+export class RotationalViscousFriction extends Quantity {
+    /** @internal Nominal brand; no runtime storage is emitted. */
+    declare protected readonly _kind: "RotationalViscousFriction";
+    /**
+     * Resolve an optional caller parameter without treating zero as missing.
+     *
+     * @param value - Scalar or same-class quantity. Null or undefined selects the default.
+     * @param defaultValue - Scalar used only when value is absent.
+     * @param defaultUnit - Unit assigned to numeric input and the default scalar. A quantity input is copied with its
+     * existing unit instead.
+     * @returns A new RotationalViscousFriction instance; the input is never mutated.
+     * @throws TypeError for a mismatched quantity or unit.
+     * @throws RangeError for a non-finite or domain-invalid value.
+     */
+    public static ForParameter(
+        value: RotationalViscousFriction | number | undefined | null,
+        defaultValue: number,
+        defaultUnit: Unit,
+    ): RotationalViscousFriction {
+        return value !== undefined && value !== null
+            ? new RotationalViscousFriction(value, defaultUnit)
+            : new RotationalViscousFriction(defaultValue, defaultUnit);
+    }
+
+    /**
+     * Semantic quantity-kind name used for external projection metadata.
+     *
+     * @remarks
+     * The serialized registry name remains RotationalViscousFriction. A matching semantic kind does not by itself make two concrete
+     * classes convertible.
+     */
+    public static QuantityKind = "RotationalViscousFriction";
+
+    /**
+     * Built-in units keyed by stable, case-sensitive identifiers.
+     *
+     * @remarks
+     * The table and Unit instances are frozen at module initialization. Pass these instances directly to constructors
+     * and conversions. Factors refer to newton metre second per radian. See the unit catalogue guide for every key and symbol.
+     */
+    public static Units: { [key: string]: Unit } = {
+        /**
+         * Newton metre second per radian (display symbol: N·m·s/rad).
+         *
+         * One unit equals 1 reference units (newton metre second per radian).
+         */
+        Nmsprad: new Unit("newton metre second per radian", "N\u00b7m\u00b7s/rad", 1, "N.m.s/rad"),
+        /**
+         * Millinewton metre second per radian (display symbol: mN·m·s/rad).
+         *
+         * One unit equals 1e-3 reference units (newton metre second per radian).
+         */
+        mNmsprad: new Unit("millinewton metre second per radian", "mN\u00b7m\u00b7s/rad", 1e-3, "mN.m.s/rad"),
+    };
+
+    /**
+     * Resolve a key in RotationalViscousFriction.Units.
+     *
+     * @param str - Exact, case-sensitive unit-table key, not a display symbol.
+     * @returns Registered Unit instance, or undefined for an unknown key.
+     */
+    public unitForSymbol(str: string): Unit | undefined {
+        return Object.hasOwn(RotationalViscousFriction.Units, str) ? RotationalViscousFriction.Units[str] : undefined;
+    }
+}
+
+/**
+ * The share of one gas in a mixture, by amount of substance.
+ *
+ * @remarks
+ * Reference unit: mole fraction. This is a conversion reference, not a constructor default: pass an explicit unit.
+ * For an ideal gas it is also the share by volume. A mass per volume is a
+ * MassConcentration, and needs the molar mass, pressure and temperature to be compared.
+ *
+ * @example
+ * ```ts
+ * const value = new Concentration(1, Concentration.Units.fraction);
+ * const copy = value.clone();
+ * ```
+ */
+export class Concentration extends Quantity {
+    /** @internal Nominal brand; no runtime storage is emitted. */
+    declare protected readonly _kind: "Concentration";
+    /**
+     * Resolve an optional caller parameter without treating zero as missing.
+     *
+     * @param value - Scalar or same-class quantity. Null or undefined selects the default.
+     * @param defaultValue - Scalar used only when value is absent.
+     * @param defaultUnit - Unit assigned to numeric input and the default scalar. A quantity input is copied with its
+     * existing unit instead.
+     * @returns A new Concentration instance; the input is never mutated.
+     * @throws TypeError for a mismatched quantity or unit.
+     * @throws RangeError for a non-finite or domain-invalid value.
+     */
+    public static ForParameter(
+        value: Concentration | number | undefined | null,
+        defaultValue: number,
+        defaultUnit: Unit,
+    ): Concentration {
+        return value !== undefined && value !== null
+            ? new Concentration(value, defaultUnit)
+            : new Concentration(defaultValue, defaultUnit);
+    }
+
+    /**
+     * Semantic quantity-kind name used for external projection metadata.
+     *
+     * @remarks
+     * The serialized registry name remains Concentration. A matching semantic kind does not by itself make two concrete
+     * classes convertible.
+     */
+    public static QuantityKind = "Concentration";
+
+    /**
+     * Built-in units keyed by stable, case-sensitive identifiers.
+     *
+     * @remarks
+     * The table and Unit instances are frozen at module initialization. Pass these instances directly to constructors
+     * and conversions. Factors refer to mole fraction. See the unit catalogue guide for every key and symbol.
+     */
+    public static Units: { [key: string]: Unit } = {
+        /**
+         * Mole fraction (display symbol: mol/mol).
+         *
+         * One unit equals 1 reference units (mole fraction).
+         */
+        fraction: new Unit("mole fraction", "mol/mol", 1, "mol/mol"),
+        /**
+         * Percent (display symbol: %).
+         *
+         * One unit equals 1e-2 reference units (mole fraction).
+         */
+        percent: new Unit("percent", "%", 1e-2, "%"),
+        /**
+         * Parts per million (display symbol: ppm).
+         *
+         * One unit equals 1e-6 reference units (mole fraction).
+         */
+        ppm: new Unit("parts per million", "ppm", 1e-6, "[ppm]"),
+        /**
+         * Parts per billion (display symbol: ppb).
+         *
+         * One unit equals 1e-9 reference units (mole fraction).
+         */
+        ppb: new Unit("parts per billion", "ppb", 1e-9, "[ppb]"),
+    };
+
+    /**
+     * Resolve a key in Concentration.Units.
+     *
+     * @param str - Exact, case-sensitive unit-table key, not a display symbol.
+     * @returns Registered Unit instance, or undefined for an unknown key.
+     */
+    public unitForSymbol(str: string): Unit | undefined {
+        return Object.hasOwn(Concentration.Units, str) ? Concentration.Units[str] : undefined;
+    }
+}
+
+/**
+ * A change of concentration per unit of time.
+ *
+ * @remarks
+ * Reference unit: mole fraction per second. This is a conversion reference, not a constructor default: pass an explicit unit.
+ * See Concentration for what is shared.
+ *
+ * @example
+ * ```ts
+ * const value = new ConcentrationRate(1, ConcentrationRate.Units.ppmps);
+ * const copy = value.clone();
+ * ```
+ */
+export class ConcentrationRate extends Quantity {
+    /** @internal Nominal brand; no runtime storage is emitted. */
+    declare protected readonly _kind: "ConcentrationRate";
+    /**
+     * Resolve an optional caller parameter without treating zero as missing.
+     *
+     * @param value - Scalar or same-class quantity. Null or undefined selects the default.
+     * @param defaultValue - Scalar used only when value is absent.
+     * @param defaultUnit - Unit assigned to numeric input and the default scalar. A quantity input is copied with its
+     * existing unit instead.
+     * @returns A new ConcentrationRate instance; the input is never mutated.
+     * @throws TypeError for a mismatched quantity or unit.
+     * @throws RangeError for a non-finite or domain-invalid value.
+     */
+    public static ForParameter(
+        value: ConcentrationRate | number | undefined | null,
+        defaultValue: number,
+        defaultUnit: Unit,
+    ): ConcentrationRate {
+        return value !== undefined && value !== null
+            ? new ConcentrationRate(value, defaultUnit)
+            : new ConcentrationRate(defaultValue, defaultUnit);
+    }
+
+    /**
+     * Semantic quantity-kind name used for external projection metadata.
+     *
+     * @remarks
+     * The serialized registry name remains ConcentrationRate. A matching semantic kind does not by itself make two concrete
+     * classes convertible.
+     */
+    public static QuantityKind = "ConcentrationRate";
+
+    /**
+     * Built-in units keyed by stable, case-sensitive identifiers.
+     *
+     * @remarks
+     * The table and Unit instances are frozen at module initialization. Pass these instances directly to constructors
+     * and conversions. Factors refer to mole fraction per second. See the unit catalogue guide for every key and symbol.
+     */
+    public static Units: { [key: string]: Unit } = {
+        /**
+         * Parts per million per second (display symbol: ppm/s).
+         *
+         * One unit equals 1e-6 reference units (mole fraction per second).
+         */
+        ppmps: new Unit("parts per million per second", "ppm/s", 1e-6, "[ppm]/s"),
+        /**
+         * Parts per million per minute (display symbol: ppm/min).
+         *
+         * One unit equals 1e-6 / 60 reference units (mole fraction per second).
+         */
+        ppmpmin: new Unit("parts per million per minute", "ppm/min", 1e-6 / 60, "[ppm]/min"),
+        /**
+         * Parts per million per hour (display symbol: ppm/h).
+         *
+         * One unit equals 1e-6 / 3600 reference units (mole fraction per second).
+         */
+        ppmph: new Unit("parts per million per hour", "ppm/h", 1e-6 / 3600, "[ppm]/h"),
+    };
+
+    /**
+     * Resolve a key in ConcentrationRate.Units.
+     *
+     * @param str - Exact, case-sensitive unit-table key, not a display symbol.
+     * @returns Registered Unit instance, or undefined for an unknown key.
+     */
+    public unitForSymbol(str: string): Unit | undefined {
+        return Object.hasOwn(ConcentrationRate.Units, str) ? ConcentrationRate.Units[str] : undefined;
+    }
+}
+
+/**
+ * Reactive power accumulated over time.
+ *
+ * @remarks
+ * Reference unit: volt-ampere reactive second. This is a conversion reference, not a constructor default: pass an explicit unit.
+ * Separate from Energy, as ReactivePower is from Power: it does no work.
+ *
+ * @example
+ * ```ts
+ * const value = new ReactiveEnergy(1, ReactiveEnergy.Units.vars);
+ * const copy = value.clone();
+ * ```
+ */
+export class ReactiveEnergy extends Quantity {
+    /** @internal Nominal brand; no runtime storage is emitted. */
+    declare protected readonly _kind: "ReactiveEnergy";
+    /**
+     * Resolve an optional caller parameter without treating zero as missing.
+     *
+     * @param value - Scalar or same-class quantity. Null or undefined selects the default.
+     * @param defaultValue - Scalar used only when value is absent.
+     * @param defaultUnit - Unit assigned to numeric input and the default scalar. A quantity input is copied with its
+     * existing unit instead.
+     * @returns A new ReactiveEnergy instance; the input is never mutated.
+     * @throws TypeError for a mismatched quantity or unit.
+     * @throws RangeError for a non-finite or domain-invalid value.
+     */
+    public static ForParameter(
+        value: ReactiveEnergy | number | undefined | null,
+        defaultValue: number,
+        defaultUnit: Unit,
+    ): ReactiveEnergy {
+        return value !== undefined && value !== null
+            ? new ReactiveEnergy(value, defaultUnit)
+            : new ReactiveEnergy(defaultValue, defaultUnit);
+    }
+
+    /**
+     * Semantic quantity-kind name used for external projection metadata.
+     *
+     * @remarks
+     * The serialized registry name remains ReactiveEnergy. A matching semantic kind does not by itself make two concrete
+     * classes convertible.
+     */
+    public static QuantityKind = "ReactiveEnergy";
+
+    /**
+     * Built-in units keyed by stable, case-sensitive identifiers.
+     *
+     * @remarks
+     * The table and Unit instances are frozen at module initialization. Pass these instances directly to constructors
+     * and conversions. Factors refer to volt-ampere reactive second. See the unit catalogue guide for every key and symbol.
+     */
+    public static Units: { [key: string]: Unit } = {
+        /**
+         * Volt-ampere reactive second (display symbol: var·s).
+         *
+         * One unit equals 1 reference units (volt-ampere reactive second).
+         */
+        vars: new Unit("volt-ampere reactive second", "var\u00b7s", 1, "V.A.s"),
+        /**
+         * Volt-ampere reactive hour (display symbol: varh).
+         *
+         * One unit equals 3600 reference units (volt-ampere reactive second).
+         */
+        varh: new Unit("volt-ampere reactive hour", "varh", 3600, "V.A.h"),
+        /**
+         * Kilovolt-ampere reactive hour (display symbol: kvarh).
+         *
+         * One unit equals 3600e3 reference units (volt-ampere reactive second).
+         */
+        kvarh: new Unit("kilovolt-ampere reactive hour", "kvarh", 3600e3, "kV.A.h"),
+    };
+
+    /**
+     * Resolve a key in ReactiveEnergy.Units.
+     *
+     * @param str - Exact, case-sensitive unit-table key, not a display symbol.
+     * @returns Registered Unit instance, or undefined for an unknown key.
+     */
+    public unitForSymbol(str: string): Unit | undefined {
+        return Object.hasOwn(ReactiveEnergy.Units, str) ? ReactiveEnergy.Units[str] : undefined;
+    }
+}
+
 interface IQuantityClass {
     QuantityKind: string;
     Units: { [key: string]: Unit };
@@ -4459,6 +4966,12 @@ const QUANTITY_REGISTRY: { [quantity: string]: IQuantityClass } = {
     AngularVelocity,
     Level,
     Count,
+    TorqueConstant,
+    BackEmfConstant,
+    RotationalViscousFriction,
+    Concentration,
+    ConcentrationRate,
+    ReactiveEnergy,
 };
 
 /** Every registered quantity name, for tooling that has to walk the system. */

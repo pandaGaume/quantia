@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- New quantities: TorqueConstant, BackEmfConstant, RotationalViscousFriction, Concentration (amount of substance), ConcentrationRate and ReactiveEnergy.
+- Frequency: `permin`, for a rate that counts no revolution.
+
 ## 0.1.1
 
 - Same code as 0.1.0, published again by mistake. Its changelog says that 0.1.0 had been withdrawn: that is wrong, 0.1.0 is on npm and is the first version.
