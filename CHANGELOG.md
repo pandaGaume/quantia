@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.0
 
 - New quantities: TorqueConstant, BackEmfConstant, RotationalViscousFriction, Concentration (amount of substance), ConcentrationRate and ReactiveEnergy.
 - Frequency: `permin`, for a rate that counts no revolution.
