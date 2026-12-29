@@ -207,6 +207,12 @@ Each scalar constructor requires an explicit unit for conversion and arithmetic.
 | ppb     | ppb            | 1e-9   | [ppb]         |
 | times   | ×              | 1      | 1             |
 
+## AmountOfSubstance
+
+| Key | Display symbol | Factor | UCUM metadata |
+| --- | -------------- | ------ | ------------- |
+| mol | mol            | 1      | mol           |
+
 ## MolarMass
 
 | Key    | Display symbol | Factor | UCUM metadata |

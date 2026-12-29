@@ -1,3 +1,8 @@
+/**
+ * Defines Quantia quantities and their unit tables, conversion rules and registry.
+ * The registry ties each unit to its owning quantity for conversion and serialization.
+ */
+
 import { AbstractRange } from "./math";
 
 /**
@@ -2517,13 +2522,67 @@ export class Dimensionless extends Quantity {
 // Chemistry quantities (P9.0)
 //
 // Used by `GasNode`, `PollutantNode` and `CompositionNode` in the
-// chemistry plugin. Canonical SI bases throughout (kg/mol, kg/m³,
+// chemistry plugin. Canonical SI bases throughout (mol, kg/mol, kg/m³,
 // J/(kg·K), W/(m·K), Pa·s); secondary units cover the conventions
 // engineers actually write in: g/mol for molar mass, g/cm³ for
 // density at STP, mg/m³ and μg/m³ for environmental concentrations,
 // kJ/(kg·K) for specific heats, cP (centipoise = mPa·s) for fluid
 // viscosity, μPa·s for low-pressure gas viscosity.
 // ─────────────────────────────────────────────────────────────────────
+
+/**
+ * Amount of a chemical species, measured in moles.
+ *
+ * @remarks
+ * Pass the mole explicitly as the reference unit. Computing mass also requires the species' molar mass.
+ *
+ * @example
+ * ```ts
+ * const amount = new AmountOfSubstance(0.25, AmountOfSubstance.Units.mol);
+ * amount.getValue(AmountOfSubstance.Units.mol); // 0.25
+ * ```
+ */
+export class AmountOfSubstance extends Quantity {
+    /** @internal Nominal brand with no runtime storage. */
+    declare protected readonly _kind: "AmountOfSubstance";
+
+    /**
+     * Resolve an optional amount, preserving zero and copying quantity inputs.
+     *
+     * @param value - Scalar or existing amount. Null or undefined selects the default.
+     * @param defaultValue - Scalar used when value is absent.
+     * @param defaultUnit - Unit for scalar inputs. Existing amounts retain their unit.
+     * @returns A new AmountOfSubstance instance.
+     * @throws TypeError for a mismatched quantity or unit.
+     * @throws RangeError for a non-finite value.
+     */
+    public static ForParameter(
+        value: AmountOfSubstance | number | undefined | null,
+        defaultValue: number,
+        defaultUnit: Unit,
+    ): AmountOfSubstance {
+        return new AmountOfSubstance(value ?? defaultValue, defaultUnit);
+    }
+
+    /** Semantic quantity kind and serialized registry name. */
+    public static QuantityKind = "AmountOfSubstance";
+
+    /** Frozen unit table keyed by case-sensitive identifiers. */
+    public static Units: { [key: string]: Unit } = {
+        /** Mole, the SI reference unit for amount of substance. */
+        mol: new Unit("mole", "mol", 1, "mol"),
+    };
+
+    /**
+     * Resolve a key in AmountOfSubstance.Units.
+     *
+     * @param str - Exact, case-sensitive unit key.
+     * @returns The registered Unit instance, or undefined for an unknown key.
+     */
+    public unitForSymbol(str: string): Unit | undefined {
+        return Object.hasOwn(AmountOfSubstance.Units, str) ? AmountOfSubstance.Units[str] : undefined;
+    }
+}
 
 /**
  * Mass per amount of substance.
@@ -4945,6 +5004,7 @@ const QUANTITY_REGISTRY: { [quantity: string]: IQuantityClass } = {
     Acceleration,
     Pressure,
     Dimensionless,
+    AmountOfSubstance,
     MolarMass,
     Density,
     MassFlow,

@@ -1,6 +1,14 @@
+/**
+ * Exercises invalid inputs, quantity ownership and unit registry boundaries.
+ * A matching numeric scale alone must never authorize conversion between unrelated quantities.
+ */
+
 import { describe, expect, it } from "vitest";
 import {
     Quantity,
+    AmountOfSubstance,
+    Mass,
+    MolarMass,
     Length,
     Timespan,
     Temperature,
@@ -14,6 +22,21 @@ import {
 } from "../src";
 
 describe("Quantia independent boundaries", () => {
+    it("keeps an amount of substance separate from mass and molar mass", () => {
+        const mol = AmountOfSubstance.Units.mol;
+        expect(resolveUnit({ quantity: "AmountOfSubstance", unit: "mol" })).toBe(mol);
+        expect(resolveUnit({ quantity: "AmountOfSubstance", unit: "Mol" })).toBeUndefined();
+        const amount = new AmountOfSubstance(2, mol);
+        expect(amount.tryParse("3 __proto__")).toBe(false);
+        expect(amount.tryConvert(Mass.Units.kg)).toBe(false);
+        expect(() => amount.getValue(MolarMass.Units.kgpmol)).toThrow(TypeError);
+        expect(() => new Mass(1, mol)).toThrow(TypeError);
+        expect(amount.value).toBe(2);
+        expect(amount.unit).toBe(mol);
+        // @ts-expect-error Amount and mass have different nominal types.
+        expect(() => amount.add(new Mass(1, Mass.Units.kg))).toThrow(TypeError);
+    });
+
     it("preserves zero and supports explicitly absent parameters", () => {
         expect(Length.ForParameter(0, 42, Length.Units.m).value).toBe(0);
         expect(Length.ForParameter(undefined, 42, Length.Units.m).value).toBe(42);

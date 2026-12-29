@@ -44,6 +44,10 @@ The tag { quantity: "Length", unit: "Km" } is plain JSON metadata. resolveUnit r
 
 QuantityKind provides semantic metadata for projections. For example, Current has kind ElectricCurrent. Conversion compatibility is stricter: it uses the concrete quantity owner, not a matching kind string or a matching UCUM code. Luminosity and Power remain distinct conversion owners even though both expose kind Power. Torque and Energy cannot be interconverted. Custom Unit construction does not register a new unit.
 
+## Amount of substance
+
+Use `new AmountOfSubstance(0.25, AmountOfSubstance.Units.mol)` for a species inventory of 0.25 mol. The corresponding tag is `{ quantity: "AmountOfSubstance", unit: "mol" }`. Computing a mass from an inventory requires the species' molar mass. Quantia keeps `AmountOfSubstance`, `MolarMass` and `Mass` separate.
+
 ## Absolute temperature and temperature intervals
 
 ```ts

@@ -1,25 +1,11 @@
-import { describe, it, expect } from "vitest";
 /**
- * Unit tests for `core/math/math.units.ts`. Coverage focuses on the
- * bug classes the legacy module shipped with:
- *
- *   1. SI prefix factors (`10eN` → `1eN` correction across Timespan,
- *      Length, Mass, Pressure, Frequency).
- *   2. Temperature converter sign / offset (K ↔ C ↔ F three-way,
- *      including 0 K / 0 °C / 0 °F reference points).
- *   3. `Quantity.tryConvert` consults the converter's `accept(target)`,
- *      not `accept(source)`.
- *   4. `Quantity.clone` / `add` / `subtract` allocate a proper
- *      subclass instance via `new` (the legacy code called the
- *      constructor as a function and was broken for every subclass).
- *   5. `Speed.ForParameter` returns Speed, not Length.
- *
- * The test cases are intentionally explicit (no formula reuse from
- * the module under test) so a regression in the conversion math
- * stands out on the very first failed assertion.
+ * Checks conversion factors, temperature offsets and concrete quantity operations.
+ * Expected values are computed independently to catch regressions in units and registry entries.
  */
+import { describe, it, expect } from "vitest";
 import {
     Acceleration,
+    AmountOfSubstance,
     AngularVelocity,
     ApparentPower,
     Energy,
@@ -430,6 +416,28 @@ describe("Dimensionless", () => {
 // Chemistry quantities (P9.0)
 // ─────────────────────────────────────────────────────────────────────
 
+describe("AmountOfSubstance", () => {
+    it("registers the mole as the reference unit and UCUM code", () => {
+        expect(quantityNames()).toContain("AmountOfSubstance");
+        expect(resolveQuantityKind("AmountOfSubstance")).toBe("AmountOfSubstance");
+        expect(quantityUnits("AmountOfSubstance")).toBe(AmountOfSubstance.Units);
+        const mol = AmountOfSubstance.Units.mol;
+        expect(mol).toMatchObject({ name: "mole", symbol: "mol", value: 1, ucum: "mol" });
+        expect(Object.isFrozen(mol)).toBe(true);
+    });
+
+    it("parses, copies and adds amounts in moles", () => {
+        const mol = AmountOfSubstance.Units.mol;
+        const amount = AmountOfSubstance.ForParameter(0, 1, mol);
+        expect(amount.value).toBe(0);
+        expect(amount.tryParse("0.25 mol")).toBe(true);
+        const copy = AmountOfSubstance.ForParameter(amount, 1, mol);
+        expect(copy).not.toBe(amount);
+        expect(copy.add(AmountOfSubstance.ForParameter(undefined, 0.5, mol)).getValue(mol)).toBe(0.75);
+        expect(amount.value).toBe(0.25);
+    });
+});
+
 describe("MolarMass", () => {
     it("1 g/mol = 1e-3 kg/mol", () => {
         expect(new MolarMass(1, MolarMass.Units.gpmol).getValue(MolarMass.Units.kgpmol)).toBeCloseTo(1e-3, 12);
@@ -551,6 +559,7 @@ describe("Symbol uniqueness within each Quantity", () => {
         ["Luminosity", Luminosity],
         ["Angle", Angle],
         ["Dimensionless", Dimensionless],
+        ["AmountOfSubstance", AmountOfSubstance],
         ["MolarMass", MolarMass],
         ["Density", Density],
         ["MassConcentration", MassConcentration],
