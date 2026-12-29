@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0
+
+- Added `AmountOfSubstance` and registered the mole (`mol`) as its SI unit.
+
 ## 0.2.0
 
 - New quantities: TorqueConstant, BackEmfConstant, RotationalViscousFriction, Concentration (amount of substance), ConcentrationRate and ReactiveEnergy.
