@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.4.0
 
 - Added SolidAngle, Irradiance, Radiance, SpectralIrradiance, SpectralRadiance, NormalizedRadiance and ExtinctionCoefficient with registered unit tags and UCUM metadata.
 
