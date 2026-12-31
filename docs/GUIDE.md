@@ -106,3 +106,13 @@ Importing the module registers nothing. Explicit registration affects consumers 
 Validate and normalize input once, then pass numeric scalars or typed arrays to hot loops. Document one unit and one reference-frame convention per buffer. Do not allocate Quantity wrappers per pixel or per atmospheric sample. This is a usage recommendation, not a measured performance guarantee.
 
 Timespan represents a duration, not a UTC, TT or TDB instant. Julian years and centuries are fixed durations. Planetary origins, coordinate axes, epochs, pressure conventions and observational uncertainty require separate application contracts. Inherited empirical astronomical constants are not certified reference data.
+
+## Radiometry
+
+Use `Radiance` for directional power per projected area and solid angle, and `Irradiance` for incident power per area. Each has a separate wavelength density. The [CIE spectral radiance definition](https://cie.co.at/eilvterm/17-21-052) uses the per-nanometer convention adopted here. The public example in examples/usage.ts converts 250 W/(m²·sr·µm) to 0.25 W/(m²·sr·nm). Both represent the same density. Integration over a matching interval of 0.01 µm or 10 nm gives 2.5 W/(m²·sr) for a flat spectrum.
+
+For Tensor Tiles, the tag for the latter density is `{ quantity: "SpectralRadiance", unit: "Wm2srnm" }`. Carry the wavelength vector, response functions and choice of point sample or band average in the scientific profile. Frequency densities require a wavelength-dependent transformation. Quantia does not perform spectral integration or that transformation.
+
+A solver can divide radiance by the corresponding nonzero incident irradiance and report `NormalizedRadiance` in reciprocal steradians. Preserve the reference irradiance and spectral convention if the result must be converted back to physical radiance. An unnormalized intensity, a ratio and a normalized radiance have different meanings.
+
+Use `SolidAngle` for angular extent and `ExtinctionCoefficient` for attenuation per path length. In a homogeneous medium, 0.2 per kilometer over 500 meters gives optical depth 0.1. The optical depth and direct transmittance are dimensionless. The key `perMm` denotes inverse megameters. All seven classes permit finite signed values for residuals. Apply positivity and bounds where the physical model requires them.

@@ -4406,6 +4406,275 @@ export class Count extends Quantity {
     }
 }
 
+/**
+ * Solid angle subtended by a surface at a point. A full sphere spans 4π steradians.
+ *
+ * @remarks
+ * Reference unit: steradian. Values may be signed to represent differences and residuals.
+ */
+export class SolidAngle extends Quantity {
+    /** @internal Nominal brand. */
+    declare protected readonly _kind: "SolidAngle";
+
+    /** Copy a quantity or wrap a scalar. Only null and undefined select the default. */
+    public static ForParameter(
+        value: SolidAngle | number | undefined | null,
+        defaultValue: number,
+        defaultUnit: Unit,
+    ): SolidAngle {
+        return new SolidAngle(value ?? defaultValue, defaultUnit);
+    }
+
+    /** Semantic quantity kind for unit projections. */
+    public static QuantityKind = "SolidAngle";
+
+    /** Registered units with factors relative to sr. */
+    public static Units: { [key: string]: Unit } = {
+        /** Steradian. */
+        sr: new Unit("steradian", "sr", 1, "sr"),
+        /** Millisteradian. */
+        msr: new Unit("millisteradian", "msr", 1e-3, "msr"),
+        /** Square degree. */
+        deg2: new Unit("square degree", "deg²", (Math.PI / 180) ** 2, "deg2"),
+    };
+
+    /** Resolve a case-sensitive unit key. Unknown keys return undefined. */
+    public unitForSymbol(str: string): Unit | undefined {
+        return Object.hasOwn(SolidAngle.Units, str) ? SolidAngle.Units[str] : undefined;
+    }
+}
+
+/**
+ * Radiant power incident per unit area. Specify the surface normal in the application.
+ *
+ * @remarks
+ * Reference unit: watt per square meter. Values may be signed to represent differences and residuals.
+ */
+export class Irradiance extends Quantity {
+    /** @internal Nominal brand. */
+    declare protected readonly _kind: "Irradiance";
+
+    /** Copy a quantity or wrap a scalar. Only null and undefined select the default. */
+    public static ForParameter(
+        value: Irradiance | number | undefined | null,
+        defaultValue: number,
+        defaultUnit: Unit,
+    ): Irradiance {
+        return new Irradiance(value ?? defaultValue, defaultUnit);
+    }
+
+    /** Semantic quantity kind for unit projections. */
+    public static QuantityKind = "Irradiance";
+
+    /** Registered units with factors relative to W/m². */
+    public static Units: { [key: string]: Unit } = {
+        /** Watt per square meter. */
+        Wm2: new Unit("watt per square meter", "W/m²", 1, "W/m2"),
+        /** Milliwatt per square meter. */
+        mWm2: new Unit("milliwatt per square meter", "mW/m²", 1e-3, "mW/m2"),
+    };
+
+    /** Resolve a case-sensitive unit key. Unknown keys return undefined. */
+    public unitForSymbol(str: string): Unit | undefined {
+        return Object.hasOwn(Irradiance.Units, str) ? Irradiance.Units[str] : undefined;
+    }
+}
+
+/**
+ * Radiant power per projected area and solid angle in a specified direction.
+ *
+ * @remarks
+ * Reference unit: watt per square meter per steradian. Values may be signed to represent differences and residuals.
+ */
+export class Radiance extends Quantity {
+    /** @internal Nominal brand. */
+    declare protected readonly _kind: "Radiance";
+
+    /** Copy a quantity or wrap a scalar. Only null and undefined select the default. */
+    public static ForParameter(
+        value: Radiance | number | undefined | null,
+        defaultValue: number,
+        defaultUnit: Unit,
+    ): Radiance {
+        return new Radiance(value ?? defaultValue, defaultUnit);
+    }
+
+    /** Semantic quantity kind for unit projections. */
+    public static QuantityKind = "Radiance";
+
+    /** Registered units with factors relative to W/(m²·sr). */
+    public static Units: { [key: string]: Unit } = {
+        /** Watt per square meter per steradian. */
+        Wm2sr: new Unit("watt per square meter per steradian", "W/(m²·sr)", 1, "W/(m2.sr)"),
+        /** Milliwatt per square meter per steradian. */
+        mWm2sr: new Unit("milliwatt per square meter per steradian", "mW/(m²·sr)", 1e-3, "mW/(m2.sr)"),
+    };
+
+    /** Resolve a case-sensitive unit key. Unknown keys return undefined. */
+    public unitForSymbol(str: string): Unit | undefined {
+        return Object.hasOwn(Radiance.Units, str) ? Radiance.Units[str] : undefined;
+    }
+}
+
+/**
+ * Radiance divided by incident irradiance. Recovering radiance requires the original irradiance.
+ *
+ * @remarks
+ * Reference unit: reciprocal steradian. Values may be signed to represent differences and residuals.
+ */
+export class NormalizedRadiance extends Quantity {
+    /** @internal Nominal brand. */
+    declare protected readonly _kind: "NormalizedRadiance";
+
+    /** Copy a quantity or wrap a scalar. Only null and undefined select the default. */
+    public static ForParameter(
+        value: NormalizedRadiance | number | undefined | null,
+        defaultValue: number,
+        defaultUnit: Unit,
+    ): NormalizedRadiance {
+        return new NormalizedRadiance(value ?? defaultValue, defaultUnit);
+    }
+
+    /** Semantic quantity kind for unit projections. */
+    public static QuantityKind = "NormalizedRadiance";
+
+    /** Registered units with factors relative to sr⁻¹. */
+    public static Units: { [key: string]: Unit } = {
+        /** Reciprocal steradian. */
+        perSr: new Unit("reciprocal steradian", "sr⁻¹", 1, "1/sr"),
+        /** Reciprocal millisteradian. */
+        perMsr: new Unit("reciprocal millisteradian", "msr⁻¹", 1e3, "1/msr"),
+    };
+
+    /** Resolve a case-sensitive unit key. Unknown keys return undefined. */
+    public unitForSymbol(str: string): Unit | undefined {
+        return Object.hasOwn(NormalizedRadiance.Units, str) ? NormalizedRadiance.Units[str] : undefined;
+    }
+}
+
+/**
+ * Extinction per unit path length. Integrating along the path gives dimensionless optical depth.
+ *
+ * @remarks
+ * Reference unit: reciprocal meter. Values may be signed to represent differences and residuals.
+ */
+export class ExtinctionCoefficient extends Quantity {
+    /** @internal Nominal brand. */
+    declare protected readonly _kind: "ExtinctionCoefficient";
+
+    /** Copy a quantity or wrap a scalar. Only null and undefined select the default. */
+    public static ForParameter(
+        value: ExtinctionCoefficient | number | undefined | null,
+        defaultValue: number,
+        defaultUnit: Unit,
+    ): ExtinctionCoefficient {
+        return new ExtinctionCoefficient(value ?? defaultValue, defaultUnit);
+    }
+
+    /** Semantic quantity kind for unit projections. */
+    public static QuantityKind = "ExtinctionCoefficient";
+
+    /** Registered units with factors relative to m⁻¹. */
+    public static Units: { [key: string]: Unit } = {
+        /** Reciprocal meter. */
+        perM: new Unit("reciprocal meter", "m⁻¹", 1, "1/m"),
+        /** Reciprocal kilometer. */
+        perKm: new Unit("reciprocal kilometer", "km⁻¹", 1e-3, "1/km"),
+        /** Reciprocal megameter. */
+        perMm: new Unit("reciprocal megameter", "Mm⁻¹", 1e-6, "1/Mm"),
+    };
+
+    /** Resolve a case-sensitive unit key. Unknown keys return undefined. */
+    public unitForSymbol(str: string): Unit | undefined {
+        return Object.hasOwn(ExtinctionCoefficient.Units, str) ? ExtinctionCoefficient.Units[str] : undefined;
+    }
+}
+
+/**
+ * Radiance density per unit wavelength. The reference wavelength interval is one nanometer.
+ *
+ * @remarks
+ * Reference unit: watt per square meter per steradian per nanometer. Values may be signed to represent differences and residuals.
+ */
+export class SpectralRadiance extends Quantity {
+    /** @internal Nominal brand. */
+    declare protected readonly _kind: "SpectralRadiance";
+
+    /** Copy a quantity or wrap a scalar. Only null and undefined select the default. */
+    public static ForParameter(
+        value: SpectralRadiance | number | undefined | null,
+        defaultValue: number,
+        defaultUnit: Unit,
+    ): SpectralRadiance {
+        return new SpectralRadiance(value ?? defaultValue, defaultUnit);
+    }
+
+    /** Semantic quantity kind for unit projections. */
+    public static QuantityKind = "SpectralRadiance";
+
+    /** Registered units with factors relative to W/(m²·sr·nm). */
+    public static Units: { [key: string]: Unit } = {
+        /** Watt per square meter per steradian per nanometer. */
+        Wm2srnm: new Unit("watt per square meter per steradian per nanometer", "W/(m²·sr·nm)", 1, "W/(m2.sr.nm)"),
+        /** Watt per square meter per steradian per micrometer. */
+        Wm2srum: new Unit("watt per square meter per steradian per micrometer", "W/(m²·sr·µm)", 1e-3, "W/(m2.sr.um)"),
+        /** Milliwatt per square meter per steradian per nanometer. */
+        mWm2srnm: new Unit(
+            "milliwatt per square meter per steradian per nanometer",
+            "mW/(m²·sr·nm)",
+            1e-3,
+            "mW/(m2.sr.nm)",
+        ),
+        /** Watt per square meter per steradian per meter. */
+        Wm2srm: new Unit("watt per square meter per steradian per meter", "W/(m²·sr·m)", 1e-9, "W/(m2.sr.m)"),
+    };
+
+    /** Resolve a case-sensitive unit key. Unknown keys return undefined. */
+    public unitForSymbol(str: string): Unit | undefined {
+        return Object.hasOwn(SpectralRadiance.Units, str) ? SpectralRadiance.Units[str] : undefined;
+    }
+}
+
+/**
+ * Irradiance density per unit wavelength. The reference wavelength interval is one nanometer.
+ *
+ * @remarks
+ * Reference unit: watt per square meter per nanometer. Values may be signed to represent differences and residuals.
+ */
+export class SpectralIrradiance extends Quantity {
+    /** @internal Nominal brand. */
+    declare protected readonly _kind: "SpectralIrradiance";
+
+    /** Copy a quantity or wrap a scalar. Only null and undefined select the default. */
+    public static ForParameter(
+        value: SpectralIrradiance | number | undefined | null,
+        defaultValue: number,
+        defaultUnit: Unit,
+    ): SpectralIrradiance {
+        return new SpectralIrradiance(value ?? defaultValue, defaultUnit);
+    }
+
+    /** Semantic quantity kind for unit projections. */
+    public static QuantityKind = "SpectralIrradiance";
+
+    /** Registered units with factors relative to W/(m²·nm). */
+    public static Units: { [key: string]: Unit } = {
+        /** Watt per square meter per nanometer. */
+        Wm2nm: new Unit("watt per square meter per nanometer", "W/(m²·nm)", 1, "W/(m2.nm)"),
+        /** Watt per square meter per micrometer. */
+        Wm2um: new Unit("watt per square meter per micrometer", "W/(m²·µm)", 1e-3, "W/(m2.um)"),
+        /** Milliwatt per square meter per nanometer. */
+        mWm2nm: new Unit("milliwatt per square meter per nanometer", "mW/(m²·nm)", 1e-3, "mW/(m2.nm)"),
+        /** Watt per square meter per meter. */
+        Wm2m: new Unit("watt per square meter per meter", "W/(m²·m)", 1e-9, "W/(m2.m)"),
+    };
+
+    /** Resolve a case-sensitive unit key. Unknown keys return undefined. */
+    public unitForSymbol(str: string): Unit | undefined {
+        return Object.hasOwn(SpectralIrradiance.Units, str) ? SpectralIrradiance.Units[str] : undefined;
+    }
+}
+
 // ─────────────────────────────────────────────────────────────────────
 // Unit-tag resolution
 //
@@ -5032,6 +5301,13 @@ const QUANTITY_REGISTRY: { [quantity: string]: IQuantityClass } = {
     Concentration,
     ConcentrationRate,
     ReactiveEnergy,
+    SolidAngle,
+    Irradiance,
+    Radiance,
+    NormalizedRadiance,
+    ExtinctionCoefficient,
+    SpectralRadiance,
+    SpectralIrradiance,
 };
 
 /** Every registered quantity name, for tooling that has to walk the system. */

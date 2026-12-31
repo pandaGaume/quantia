@@ -438,6 +438,61 @@ Each scalar constructor requires an explicit unit for conversion and arithmetic.
 | c   | Δ°C            | 1      | K              |
 | f   | Δ°F            | 5 / 9  | (not supplied) |
 
+## SolidAngle
+
+| Key  | Display symbol | Factor   | UCUM metadata |
+| ---- | -------------- | -------- | ------------- |
+| sr   | sr             | 1        | sr            |
+| msr  | msr            | 1e-3     | msr           |
+| deg2 | deg²           | (π/180)² | deg2          |
+
+## Irradiance
+
+| Key  | Display symbol | Factor | UCUM metadata |
+| ---- | -------------- | ------ | ------------- |
+| Wm2  | W/m²           | 1      | W/m2          |
+| mWm2 | mW/m²          | 1e-3   | mW/m2         |
+
+## Radiance
+
+| Key    | Display symbol | Factor | UCUM metadata |
+| ------ | -------------- | ------ | ------------- |
+| Wm2sr  | W/(m²·sr)      | 1      | W/(m2.sr)     |
+| mWm2sr | mW/(m²·sr)     | 1e-3   | mW/(m2.sr)    |
+
+## NormalizedRadiance
+
+| Key    | Display symbol | Factor | UCUM metadata |
+| ------ | -------------- | ------ | ------------- |
+| perSr  | sr⁻¹           | 1      | 1/sr          |
+| perMsr | msr⁻¹          | 1e3    | 1/msr         |
+
+## ExtinctionCoefficient
+
+| Key   | Display symbol | Factor | UCUM metadata |
+| ----- | -------------- | ------ | ------------- |
+| perM  | m⁻¹            | 1      | 1/m           |
+| perKm | km⁻¹           | 1e-3   | 1/km          |
+| perMm | Mm⁻¹           | 1e-6   | 1/Mm          |
+
+## SpectralRadiance
+
+| Key      | Display symbol | Factor | UCUM metadata |
+| -------- | -------------- | ------ | ------------- |
+| Wm2srnm  | W/(m²·sr·nm)   | 1      | W/(m2.sr.nm)  |
+| Wm2srum  | W/(m²·sr·µm)   | 1e-3   | W/(m2.sr.um)  |
+| mWm2srnm | mW/(m²·sr·nm)  | 1e-3   | mW/(m2.sr.nm) |
+| Wm2srm   | W/(m²·sr·m)    | 1e-9   | W/(m2.sr.m)   |
+
+## SpectralIrradiance
+
+| Key    | Display symbol | Factor | UCUM metadata |
+| ------ | -------------- | ------ | ------------- |
+| Wm2nm  | W/(m²·nm)      | 1      | W/(m2.nm)     |
+| Wm2um  | W/(m²·µm)      | 1e-3   | W/(m2.um)     |
+| mWm2nm | mW/(m²·nm)     | 1e-3   | mW/(m2.nm)    |
+| Wm2m   | W/(m²·m)       | 1e-9   | W/(m2.m)      |
+
 ## Important distinctions
 
 - Temperature uses an affine converter. TemperatureDelta uses linear interval factors.

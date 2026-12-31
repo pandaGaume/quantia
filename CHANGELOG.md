@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Added SolidAngle, Irradiance, Radiance, SpectralIrradiance, SpectralRadiance, NormalizedRadiance and ExtinctionCoefficient with registered unit tags and UCUM metadata.
+
 ## 0.3.0
 
 - Added `AmountOfSubstance` and registered the mole (`mol`) as its SI unit.
