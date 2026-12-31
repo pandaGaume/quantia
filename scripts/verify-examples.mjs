@@ -15,6 +15,7 @@ const destination = new URL(".cache/examples/usage.mjs", root);
 await mkdir(new URL(".cache/examples/", root), { recursive: true });
 await writeFile(destination, output);
 const examples = await import(destination.href);
+assert.equal(examples.spectralExample(), 0.25);
 const normalized = examples.normalizedInputs();
 assert.equal(normalized.metres, 149597870700);
 assert.equal(normalized.radians, Math.PI / 2);

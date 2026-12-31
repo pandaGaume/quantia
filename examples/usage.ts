@@ -1,5 +1,5 @@
 /** Typechecked examples for unit-aware application boundaries. */
-import { Angle, Length, QuantityRange, Temperature, TemperatureDelta, type Unit } from "../src";
+import { SpectralRadiance, Angle, Length, QuantityRange, Temperature, TemperatureDelta, type Unit } from "../src";
 import { registerUnitProjection, qudtProjection, projectUnit, type IQudtProjection } from "../src/projections";
 
 /** Return scalars normalized for a scientific or rendering kernel. */
@@ -42,4 +42,9 @@ export class NonNegativeLength extends Length {
 export function projectionExample(): IQudtProjection | undefined {
     registerUnitProjection(qudtProjection);
     return projectUnit<IQudtProjection>({ quantity: "Length", unit: "m" }, "qudt");
+}
+
+/** Normalize a wavelength density to the per-nanometer scale used by the transport table. */
+export function spectralExample(): number {
+    return new SpectralRadiance(250, SpectralRadiance.Units.Wm2srum).getValue(SpectralRadiance.Units.Wm2srnm);
 }
